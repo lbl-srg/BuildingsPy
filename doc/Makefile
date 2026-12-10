@@ -20,7 +20,7 @@ ALLSPHINXOPTS   = -d $(BUILDDIR)/doctrees $(PAPEROPT_$(PAPER)) $(SPHINXOPTS) sou
 
 $(VENV)/bin/activate: requirements.txt ../requirements.txt
 	python3 -m venv $(VENV)
-	$(PIP) install --upgrade pip
+	$(PIP) install --upgrade pip==26.3
 	$(PIP) install -r ../requirements.txt
 	$(PIP) install -r requirements.txt
 	touch $(VENV)/bin/activate

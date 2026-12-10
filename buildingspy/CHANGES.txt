@@ -3,6 +3,9 @@ BuildingsPy Changelog
 
 Version 5.3.0, December 10, 2026
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+- Updated Python dependencies to resolve security advisories, pinned ``pip`` to
+  26.3, and increased minimum Python version to 3.11.
+  (https://github.com/lbl-srg/BuildingsPy/issues/662)
 - Updated pyfunnel to 2.1.2
   (https://github.com/lbl-srg/BuildingsPy/issues/660)
 - In buildingspy/development/optimica_run.template, added a retry mechanism

@@ -39,7 +39,7 @@ before_install:
   - docker pull "$DOCKER_REPONAME"/${OMC_VERSION}
   - docker pull "$DOCKER_REPONAME"/${DYMOLA_VERSION}
   - docker pull "$DOCKER_REPONAME"/${OPTIMICA_VERSION}
-  - python -m pip install --upgrade pip
+  - python -m pip install --upgrade pip==26.3
 
 # Execute tests
 script:
