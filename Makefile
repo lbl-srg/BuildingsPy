@@ -14,7 +14,7 @@ PIP := $(VENV)/bin/pip
 $(VENV)/bin/activate: requirements.txt
 	rm -rf buildingspy.egg-info
 	python3 -m venv $(VENV)
-	$(PIP) install --upgrade pip
+	$(PIP) install --upgrade pip==26.3
 	$(PIP) install -r requirements.txt
 	$(PIP) install -e .
 	touch $(VENV)/bin/activate
