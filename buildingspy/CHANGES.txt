@@ -1,6 +1,10 @@
 BuildingsPy Changelog
 ---------------------
 
+Version 5.3.1, xxx
+^^^^^^^^^^^^^^^^^^
+- xxx
+
 Version 5.3.0, December 10, 2026
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 - Updated Python dependencies to resolve security advisories, pinned ``pip`` to
