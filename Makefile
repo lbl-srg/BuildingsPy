@@ -21,7 +21,7 @@ $(VENV)/bin/activate: requirements.txt
 
 venv: $(VENV)/bin/activate
 
-.PHONY: doc clean venv clean-pycache check-deps
+.PHONY: doc clean venv clean-pycache check-deps test-upload
 
 define CHECK_DEPS_SCRIPT
 import ast
@@ -230,6 +230,24 @@ upload-test: venv
 	@# Make sure README.rst are consistent
 	cmp -s README.rst buildingspy/README.rst
 	$(VENV)/bin/twine upload --verbose --repository buildingspy_test dist/*
+	@echo "To verify the TestPyPI upload, run 'make test-upload'"
+
+test-upload:
+	@set -e; \
+	VERSION=$$(tr -d '[:space:]' < buildingspy/VERSION); \
+	TMP_DIR=$$(mktemp -d -t bspy_test.XXXXXX); \
+	trap 'rm -rf "$$TMP_DIR"' EXIT; \
+	echo "*** Verifying buildingspy==$$VERSION from TestPyPI in $$TMP_DIR"; \
+	python3 -m venv "$$TMP_DIR/venv"; \
+	"$$TMP_DIR/venv/bin/python" -m pip install --upgrade pip==26.3; \
+	"$$TMP_DIR/venv/bin/python" -m pip download --no-cache-dir --no-deps \
+	  --index-url https://test.pypi.org/simple/ \
+	  --dest "$$TMP_DIR/dist" \
+	  "buildingspy==$$VERSION"; \
+	"$$TMP_DIR/venv/bin/python" -m pip install \
+	  --find-links "$$TMP_DIR/dist" \
+	  "buildingspy==$$VERSION"; \
+	"$$TMP_DIR/venv/bin/python" -c "import buildingspy; assert buildingspy.__version__ == '$$VERSION', buildingspy.__version__; print('Successfully verified buildingspy ' + buildingspy.__version__ + ' from TestPyPI')"
 
 upload: venv
 	@# Make sure README.rst are consistent
