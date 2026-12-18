@@ -182,6 +182,9 @@ unittest_development_Comparator: venv
 unittest_examples_dymola: venv
 	$(PYTHON) buildingspy/tests/test_examples_dymola.py
 
+unittest_fmi: venv
+	$(PYTHON) buildingspy/tests/test_fmi.py
+
 unittest_io_outputfile: venv
 	$(PYTHON) buildingspy/tests/test_io_outputfile.py
 

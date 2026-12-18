@@ -55,6 +55,7 @@ script:
  - make unittest_development_regressiontest
  - make unittest_development_Validator
  - make unittest_examples_dymola
+ - make unittest_fmi
  - make unittest_io_outputfile
  - make unittest_io_postprocess
  - make unittest_simulate_Dymola

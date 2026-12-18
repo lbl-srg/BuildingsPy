@@ -3,7 +3,9 @@ BuildingsPy Changelog
 
 Version 5.3.1, xxx
 ^^^^^^^^^^^^^^^^^^
-- xxx
+- In buildingspy/fmi/__init__.py, changed XML parsing to use ``defusedxml``,
+  and pinned ``defusedxml``, ``pyparsing``, ``docutils``, and ``markdown-it-py``.
+  (https://github.com/lbl-srg/BuildingsPy/issues/667)
 
 Version 5.3.0, December 10, 2026
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
