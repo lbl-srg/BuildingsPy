@@ -1,9 +1,11 @@
 # Core.
 Jinja2==3.1.6
+defusedxml==0.7.1
 gitpython==3.2.1
 matplotlib==3.10.7
 fonttools==4.69.1
 pillow==13.0.0
+pyparsing==3.3.3
 numpy==2.3.4
 scipy==1.16.3
 # pytidylib requires the native libtidy library:
@@ -20,6 +22,8 @@ autopep8==2.3.2
 # For packaging.
 build==1.6.1
 twine==6.1.0
+docutils==0.21.2
+markdown-it-py==4.3.0
 urllib3==2.8.0
 requests==2.34.2
 Pygments==2.21.0

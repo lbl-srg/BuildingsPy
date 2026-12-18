@@ -73,17 +73,18 @@ def get_dependencies(fmu_file_name):
     import os
     import zipfile
     import shutil
-    import xml.etree.ElementTree as ET
+    import defusedxml.ElementTree as ET
 
     # Unzip the fmu
     dirNam = tempfile.mkdtemp(prefix='tmp-buildingspy-fmi-')
-    zip_file = zipfile.ZipFile(fmu_file_name)
-    zip_file.extract('modelDescription.xml', dirNam)
-    zip_file.close()
-    # Parse its modelDescription.xml file
-    xml_file = os.path.join(dirNam, 'modelDescription.xml')
-    tree = ET.parse(xml_file)
-    shutil.rmtree(dirNam)
+    try:
+        with zipfile.ZipFile(fmu_file_name) as zip_file:
+            zip_file.extract('modelDescription.xml', dirNam)
+        # Parse its modelDescription.xml file
+        xml_file = os.path.join(dirNam, 'modelDescription.xml')
+        tree = ET.parse(xml_file)
+    finally:
+        shutil.rmtree(dirNam)
     root = tree.getroot()
 
     # Create a dict that links the variable number to variable name
