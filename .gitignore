@@ -38,3 +38,4 @@ org.eclipse.core.resources.prefs
 .vs/
 .vscode
 .idea/
+.venv/
