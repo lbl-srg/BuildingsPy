@@ -78,3 +78,6 @@ exclude = ["*.__pycache__"]
 
 [tool.setuptools.dynamic]
 version = {file = "buildingspy/VERSION"}
+
+[tool.uv]
+exclude-newer = "3 days"

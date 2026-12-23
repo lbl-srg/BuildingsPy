@@ -6,7 +6,9 @@ language: python
 python:
   - "3.12"
 
-cache: pip
+cache:
+  directories:
+    - $HOME/.cache/uv
 
 env:
   global:
@@ -39,7 +41,8 @@ before_install:
   - docker pull "$DOCKER_REPONAME"/${OMC_VERSION}
   - docker pull "$DOCKER_REPONAME"/${DYMOLA_VERSION}
   - docker pull "$DOCKER_REPONAME"/${OPTIMICA_VERSION}
-  - python -m pip install --upgrade pip==26.3
+  - curl -LsSf https://astral.sh/uv/0.13.7/install.sh | sh
+  - export PATH="$HOME/.local/bin:$PATH"
 
 # Execute tests
 script:

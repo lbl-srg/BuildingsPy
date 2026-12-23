@@ -8,7 +8,7 @@ BUILDDIR      = build
 
 VENV := .venv
 PYTHON := $(VENV)/bin/python3
-PIP := $(VENV)/bin/pip
+UV ?= uv
 SPHINXBUILD := $(VENV)/bin/sphinx-build
 
 #PYTHONPATH=`pwd`/..
@@ -18,11 +18,8 @@ PAPEROPT_a4     = -D latex_paper_size=a4
 PAPEROPT_letter = -D latex_paper_size=letter
 ALLSPHINXOPTS   = -d $(BUILDDIR)/doctrees $(PAPEROPT_$(PAPER)) $(SPHINXOPTS) source
 
-$(VENV)/bin/activate: requirements.txt ../requirements.txt
-	python3 -m venv $(VENV)
-	$(PIP) install --upgrade pip==26.3
-	$(PIP) install -r ../requirements.txt
-	$(PIP) install -r requirements.txt
+$(VENV)/bin/activate: pyproject.toml uv.lock
+	$(UV) sync --locked
 	touch $(VENV)/bin/activate
 
 venv: $(VENV)/bin/activate

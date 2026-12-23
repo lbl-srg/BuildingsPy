@@ -3,6 +3,9 @@ BuildingsPy Changelog
 
 Version 5.3.1, xxx
 ^^^^^^^^^^^^^^^^^^
+- Migrated Python dependency management to ``pyproject.toml`` and ``uv.lock``
+  using ``uv``, and added GitHub Actions workflow with SHA-pinned actions.
+  (https://github.com/lbl-srg/BuildingsPy/issues/669)
 - Updated ``docutils`` to ``0.23.1``, ``Sphinx`` to ``9.2.0``, and related
   documentation dependencies in ``doc/requirements.txt``.
 - In buildingspy/fmi/__init__.py, changed XML parsing to use ``defusedxml``,
